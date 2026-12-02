@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Orion Contabilidade. Gestão contábil, fiscal, empresarial e Imposto de Renda.">
+<title>ORION | Contabilidade Inteligente</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black:#080808;
+    --dark:#111;
+    --gold:#c9a34a;
+    --lightgold:#f1d58d;
+    --white:#fff;
+    --gray:#aaa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.gold{color:var(--gold)}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--lightgold);font-weight:800;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gold);color:#080808;padding:16px 23px;font-size:12px;font-weight:800;letter-spacing:.5px;transition:.3s}
+.btn:hover{background:var(--lightgold);transform:translateY(-3px)}
+.btn-outline{border:1px solid #777;padding:15px 22px;font-size:12px;transition:.3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--lightgold)}
+
+/* HEADER */
+header{position:absolute;z-index:10;top:0;width:100%;border-bottom:1px solid #ffffff20}
+.nav{height:90px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-symbol{font-size:34px;color:var(--gold);font-family:serif}
+.brand-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:23px;letter-spacing:3px}
+.brand-name small{display:block;font-size:9px;letter-spacing:5px;color:var(--gold);font-weight:500}
+.menu{display:flex;align-items:center;gap:30px}
+.menu a{font-size:12px;color:#ddd;transition:.3s}
+.menu a:hover{color:var(--gold)}
+.menu .nav-cta{background:var(--gold);color:#000;padding:13px 20px;font-weight:800}
+
+/* HERO */
+.hero{
+    min-height:750px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    background:
+    linear-gradient(90deg,#080808 0%,rgba(8,8,8,.95) 28%,rgba(8,8,8,.55) 60%,rgba(8,8,8,.12) 100%),
+    linear-gradient(0deg,#080808 0%,transparent 30%),
+    url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=90') center 42%/cover;
+}
+.hero-content{position:relative;z-index:2;max-width:670px;padding-top:100px;animation:enter 1s ease}
+.hero h1{font-family:'Manrope',sans-serif;font-size:clamp(45px,7vw,82px);line-height:1.03;letter-spacing:-4px;margin:28px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:15px;line-height:1.9;color:#ccc;max-width:460px;margin-bottom:32px}
+.hero-actions{display:flex;gap:15px;flex-wrap:wrap}
+.hero-bottom{position:absolute;bottom:35px;right:5%;display:flex;align-items:center;gap:15px;color:#ddd;font-size:11px;letter-spacing:2px}
+.hero-bottom:before{content:"";width:45px;height:1px;background:var(--gold)}
+
+/* INTRO */
+.intro{padding:85px 0;background:#101010}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.intro h2{font-family:'Manrope';font-size:clamp(34px,4vw,49px);line-height:1.18;letter-spacing:-2px;margin-top:22px}
+.intro-copy{font-size:14px;color:#aaa;line-height:1.9}
+.intro-copy strong{display:block;font-size:19px;color:#fff;margin-bottom:14px}
+
+/* GALERIA */
+.gallery{padding:100px 0;background:#080808}
+.gallery-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px;gap:25px}
+.gallery-heading h2{font-family:'Manrope';font-size:clamp(32px,4vw,47px);line-height:1.15;letter-spacing:-2px;margin-top:15px}
+.gallery-heading p{max-width:280px;color:#999;font-size:13px;line-height:1.8}
+.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:240px 240px;gap:15px}
+.gallery-photo{position:relative;overflow:hidden;background:#171717}
+.gallery-photo:first-child{grid-row:span 2}
+.gallery-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gallery-photo:hover img{transform:scale(1.06)}
+.gallery-photo:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.gallery-caption{position:absolute;z-index:2;bottom:23px;left:25px;font-family:'Manrope';font-size:19px;font-weight:700}
+
+/* SERVIÇOS */
+.services{padding:100px 0;background:#111}
+.section-heading{text-align:center;margin-bottom:50px}
+.section-heading .eyebrow{justify-content:center}
+.section-heading h2{font-family:'Manrope';font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:18px 0}
+.section-heading p{font-size:14px;color:#999;max-width:490px;margin:auto;line-height:1.8}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.service{background:#191919;padding:30px 23px;min-height:225px;border:1px solid #292929;position:relative;transition:.3s}
+.service:hover{border-color:var(--gold);background:#211d14;transform:translateY(-6px)}
+.service-number{color:var(--gold);font-size:12px;letter-spacing:2px}
+.service h3{font-family:'Manrope';font-size:18px;margin:35px 0 12px}
+.service p{font-size:13px;color:#aaa;line-height:1.8}
+.service .arrow{position:absolute;right:22px;bottom:20px;color:var(--gold);font-size:20px}
+
+/* DESTAQUE */
+.feature{display:grid;grid-template-columns:1fr 1fr;min-height:510px;background:#0b0b0b}
+.feature-image{background:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1300&q=90') center/cover;min-height:510px}
+.feature-copy{padding:75px clamp(30px,7vw,95px);display:flex;flex-direction:column;justify-content:center}
+.feature-copy h2{font-family:'Manrope';font-size:clamp(35px,4vw,51px);line-height:1.12;letter-spacing:-2px;margin:22px 0}
+.feature-copy p{font-size:14px;line-height:1.9;color:#aaa;max-width:410px;margin-bottom:27px}
+.feature-copy .btn{align-self:flex-start}
+
+/* IMPOSTO DE RENDA */
+.ir-section{padding:105px 0;background:#111;position:relative;overflow:hidden}
+.ir-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.ir-photo{height:480px;position:relative}
+.ir-photo img{width:100%;height:100%;object-fit:cover}
+.ir-photo:after{content:"";position:absolute;inset:0;border:1px solid #c9a34a55;transform:translate(13px,13px);pointer-events:none}
+.ir-tag{position:absolute;bottom:25px;left:-15px;background:var(--gold);color:#080808;padding:15px 22px;font-size:12px;font-weight:800;letter-spacing:1px}
+.ir-copy h2{font-family:'Manrope';font-size:clamp(38px,5vw,58px);line-height:1.08;letter-spacing:-2px;margin:22px 0}
+.ir-copy h2 span{color:var(--gold)}
+.ir-copy>p{font-size:14px;line-height:1.9;color:#aaa;margin-bottom:27px}
+.ir-highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.ir-highlight{border-left:2px solid var(--gold);padding:12px 14px;background:#191919}
+.ir-highlight strong{display:block;color:var(--lightgold);font-family:'Manrope';font-size:21px}
+.ir-highlight span{display:block;color:#aaa;font-size:11px;line-height:1.6;margin-top:5px}
+.ir-note{font-size:10px!important;color:#777!important;margin-top:18px}
+
+/* DOCUMENTOS */
+.documents{padding:85px 0;background:#f0ede5;color:#111}
+.documents-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.documents h2{font-family:'Manrope';font-size:clamp(34px,4vw,48px);line-height:1.15;letter-spacing:-2px;margin:18px 0}
+.documents p{color:#666;font-size:14px;line-height:1.8}
+.document-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.document-item{padding:20px;background:#fff;border:1px solid #e2ded4;display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700}
+.document-item span{color:#a77f31;font-size:19px}
+
+/* DIFERENCIAIS */
+.differentials{padding:100px 0;background:#090909}
+.diff-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.diff-heading h2{font-family:'Manrope';font-size:clamp(35px,4vw,49px);line-height:1.15;letter-spacing:-2px;margin:20px 0}
+.diff-heading h2 span{color:var(--gold)}
+.diff-heading p{font-size:14px;color:#999;line-height:1.9}
+.diff-list{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.diff-item{border-top:1px solid #444;padding-top:17px}
+.diff-item span{color:var(--gold);font-size:12px}
+.diff-item h3{font-family:'Manrope';font-size:17px;margin:12px 0}
+.diff-item p{font-size:12px;line-height:1.8;color:#999}
+
+/* CTA */
+.banner{padding:110px 20px;text-align:center;background:linear-gradient(#080808c9,#080808e8),url('https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=90') center/cover}
+.banner .eyebrow{justify-content:center}
+.banner h2{font-family:'Manrope';font-size:clamp(36px,5vw,62px);line-height:1.12;letter-spacing:-2px;max-width:800px;margin:23px auto}
+.banner h2 span{color:var(--gold)}
+.banner p{color:#bbb;font-size:14px;line-height:1.8;max-width:480px;margin:0 auto 30px}
+
+/* CONTATO */
+.contact{padding:90px 0;background:#111}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact h2{font-family:'Manrope';font-size:clamp(36px,4vw,49px);line-height:1.15;letter-spacing:-2px;margin:20px 0}
+.contact h2 span{color:var(--gold)}
+.contact-copy p{color:#aaa;line-height:1.8;font-size:14px}
+.contact-box{padding:32px;background:#191919;border:1px solid #333}
+.contact-box h3{font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:20px}
+.phone{display:flex;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #333;font-size:14px}
+.phone span{color:#999}
+.phone a{font-weight:700}
+.phone a:hover{color:var(--gold)}
+.contact-box .btn{width:100%;margin-top:25px}
+
+/* FOOTER */
+footer{padding:30px 0;border-top:1px solid #292929}
+.footer-content{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer-content p{text-align:right;color:#777;font-size:11px;line-height:1.8}
+.footer-brand{font-family:'Manrope';font-weight:800;font-size:20px;letter-spacing:3px}
+.footer-brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--gold);font-weight:500}
+
+/* WHATSAPP */
+.whatsapp{position:fixed;right:22px;bottom:22px;width:57px;height:57px;border-radius:50%;background:#20bd67;display:grid;place-items:center;z-index:30;box-shadow:0 5px 25px #0008;transition:.3s}
+.whatsapp:hover{transform:scale(1.1)}
+.whatsapp svg{width:29px;fill:white}
+
+/* ANIMAÇÕES */
+.reveal{opacity:0;transform:translateY(25px);transition:.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVO */
+@media(max-width:850px){
+.menu{gap:15px}
+.menu a{font-size:11px}
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.intro-grid,.ir-grid,.diff-grid,.contact-grid{gap:35px}
+}
+@media(max-width:600px){
+.nav{height:76px}
+.brand-name{font-size:19px}
+.brand-symbol{font-size:28px}
+.menu a:not(.nav-cta){display:none}
+.menu .nav-cta{padding:12px;font-size:10px}
+.hero{min-height:700px;background-position:58% center;background-image:linear-gradient(90deg,#080808ed,#08080899),linear-gradient(0deg,#080808,transparent 40%),url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85')}
+.hero h1{letter-spacing:-2px}
+.hero p{font-size:14px}
+.hero-bottom{font-size:9px}
+.intro,.gallery,.services,.ir-section,.differentials,.contact{padding:70px 0}
+.intro-grid,.ir-grid,.diff-grid,.contact-grid,.documents-grid{grid-template-columns:1fr;gap:35px}
+.gallery-heading{display:block}
+.gallery-heading p{margin-top:18px}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:240px 180px}
+.gallery-photo:first-child{grid-row:span 2}
+.gallery-caption{left:12px;bottom:15px;font-size:13px}
+.service-grid{grid-template-columns:1fr 1fr;gap:9px}
+.service{padding:22px 14px;min-height:215px}
+.service h3{font-size:15px}
+.service p{font-size:12px}
+.feature{grid-template-columns:1fr}
+.feature-image{min-height:280px}
+.feature-copy{padding:60px 7%}
+.ir-photo{height:350px;margin-right:12px}
+.ir-tag{left:-5px}
+.ir-highlights{gap:9px}
+.ir-highlight{padding:12px 10px}
+.documents{padding:70px 0}
+.document-list{gap:8px}
+.document-item{font-size:11px;padding:15px 10px}
+.banner{padding:80px 20px}
+.contact-box{padding:24px 17px}
+.phone{font-size:12px}
+.footer-content{flex-direction:column;text-align:center}
+.footer-content p{text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+    <a href="#inicio" class="brand">
+        <span class="brand-symbol">✦</span>
+        <span class="brand-name">ORION<small>CONTABILIDADE</small></span>
+    </a>
+
+    <nav class="menu">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#imposto">Imposto de Renda</a>
+        <a href="#contato" class="nav-cta">Fale conosco ↗</a>
+    </nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<div class="container">
+    <div class="hero-content">
+        <div class="eyebrow">ORION CONTABILIDADE</div>
+        <h1>O futuro da sua empresa começa com <span>boas decisões.</span></h1>
+        <p>Inteligência contábil, estratégia tributária e soluções empresariais para quem pensa grande.</p>
+        <div class="hero-actions">
+            <a href="https://wa.me/559131215558" target="_blank" class="btn">FALE COM A ORION ↗</a>
+            <a href="#servicos" class="btn-outline">Conheça nossos serviços</a>
+        </div>
+    </div>
+</div>
+<div class="hero-bottom">GESTÃO • ESTRATÉGIA • CRESCIMENTO</div>
+</section>
+
+<section class="intro">
+<div class="container intro-grid reveal">
+    <div>
+        <div class="eyebrow">MAIS QUE CONTABILIDADE</div>
+        <h2>Seu negócio em movimento. Sua gestão em <span class="gold">boas mãos.</span></h2>
+    </div>
+    <div class="intro-copy">
+        <strong>Uma visão diferente sobre contabilidade.</strong>
+        Acompanhamos as necessidades da sua empresa com soluções contábeis, fiscais e empresariais que ajudam a transformar obrigações em uma gestão mais organizada e estratégica.
+    </div>
+</div>
+</section>
+
+<section class="gallery">
+<div class="container">
+    <div class="gallery-heading reveal">
+        <div>
+            <div class="eyebrow">NEGÓCIOS EM EVOLUÇÃO</div>
+            <h2>Grandes planos exigem<br><span class="gold">boas parcerias.</span></h2>
+        </div>
+        <p>Organização, confiança e visão estratégica para acompanhar cada etapa da sua empresa.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+        <div class="gallery-photo">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=90" alt="Equipe empresarial em reunião estratégica">
+            <div class="gallery-caption">Ideias que movimentam negócios.</div>
+        </div>
+        <div class="gallery-photo">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1000&q=90" alt="Profissional em ambiente corporativo moderno">
+            <div class="gallery-caption">Gestão com confiança.</div>
+        </div>
+        <div class="gallery-photo">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1000&q=90" alt="Escritório corporativo contemporâneo">
+            <div class="gallery-caption">Estrutura para crescer.</div>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="services" id="servicos">
+<div class="container">
+    <div class="section-heading reveal">
+        <div class="eyebrow">NOSSAS SOLUÇÕES</div>
+        <h2>Uma contabilidade completa.<br><span class="gold">Uma gestão mais inteligente.</span></h2>
+        <p>O suporte que sua empresa precisa para manter as obrigações em dia e avançar com segurança.</p>
+    </div>
+
+    <div class="service-grid">
+        <article class="service reveal">
+            <span class="service-number">01 / CONTÁBIL</span>
+            <h3>Contabilidade</h3>
+            <p>Escrituração, demonstrações e informações para apoiar decisões empresariais.</p>
+            <span class="arrow">↗</span>
+        </article>
+        <article class="service reveal">
+            <span class="service-number">02 / FISCAL</span>
+            <h3>Fiscal e Tributário</h3>
+            <p>Apuração de impostos, planejamento tributário e obrigações fiscais.</p>
+            <span class="arrow">↗</span>
+        </article>
+        <article class="service reveal">
+            <span class="service-number">03 / PESSOAL</span>
+            <h3>Departamento Pessoal</h3>
+            <p>Folha de pagamento, admissões, férias e rotinas trabalhistas.</p>
+            <span class="arrow">↗</span>
+        </article>
+        <article class="service reveal">
+            <span class="service-number">04 / EMPRESARIAL</span>
+            <h3>Societário</h3>
+            <p>Abertura, alteração, regularização e acompanhamento de empresas.</p>
+            <span class="arrow">↗</span>
+        </article>
+    </div>
+</div>
+</section>
+
+<section class="feature">
+    <div class="feature-image"></div>
+    <div class="feature-copy reveal">
+        <div class="eyebrow">VISÃO DE FUTURO</div>
+        <h2>Você cuida do crescimento. <span class="gold">A Orion cuida da gestão contábil.</span></h2>
+        <p>Tenha mais clareza sobre suas obrigações, organização nos processos e suporte para tomar decisões importantes.</p>
+        <a href="https://wa.me/559131215558" target="_blank" class="btn">CONHEÇA A ORION ↗</a>
+    </div>
+</section>
+
+<section class="ir-section" id="imposto">
+<div class="container ir-grid reveal">
+    <div class="ir-photo">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=90" alt="Profissionais analisando documentos financeiros e planejamento">
+        <div class="ir-tag">IRPF 2027 • ANO-BASE 2026</div>
+    </div>
+
+    <div class="ir-copy">
+        <div class="eyebrow">IMPOSTO DE RENDA</div>
+        <h2>IRPF 2027.<br>Prepare-se para as <span>novas regras.</span></h2>
+        <p>A declaração de 2027 considera os rendimentos e as movimentações de 2026. Com as mudanças na legislação, organizar suas informações será ainda mais importante.</p>
+
+        <div class="ir-highlights">
+            <div class="ir-highlight">
+                <strong>R$ 60 mil</strong>
+                <span>Até esse valor de rendimentos tributáveis anuais, há redução que pode zerar o imposto devido.</span>
+            </div>
+            <div class="ir-highlight">
+                <strong>R$ 88,2 mil</strong>
+                <span>Limite de renda tributável anual para a redução gradual do imposto.</span>
+            </div>
+        </div>
+
+        <a href="https://wa.me/559131215558?text=Ol%C3%A1!%20Quero%20informa%C3%A7%C3%B5es%20sobre%20o%20Imposto%20de%20Renda%202027." target="_blank" class="btn">
+            QUERO ME PREPARAR PARA O IR 2027 ↗
+        </a>
+        <p class="ir-note">Valores referentes à redução anual do IRPF no exercício 2027, conforme a legislação vigente. A obrigação de declarar depende dos critérios definidos pela Receita Federal.</p>
+    </div>
+</div>
+</section>
+
+<section class="documents">
+<div class="container documents-grid reveal">
+    <div>
+        <div class="eyebrow">ORGANIZAÇÃO É FUNDAMENTAL</div>
+        <h2>Não espere a declaração começar para organizar seus documentos.</h2>
+        <p>Antecipe a organização das informações do ano-base 2026 e evite correria na hora de declarar.</p>
+    </div>
+
+    <div class="document-list">
+        <div class="document-item"><span>↗</span> Informes de rendimentos</div>
+        <div class="document-item"><span>↗</span> Despesas médicas</div>
+        <div class="document-item"><span>↗</span> Despesas com educação</div>
+        <div class="document-item"><span>↗</span> Dados de dependentes</div>
+        <div class="document-item"><span>↗</span> Bens e direitos</div>
+        <div class="document-item"><span>↗</span> Extratos e investimentos</div>
+    </div>
+</div>
+</section>
+
+<section class="differentials">
+<div class="container diff-grid reveal">
+    <div class="diff-heading">
+        <div class="eyebrow">POR QUE ORION?</div>
+        <h2>Contabilidade conectada aos seus <span>objetivos.</span></h2>
+        <p>Uma parceria que vai além das obrigações fiscais, com foco na organização e no desenvolvimento do seu negócio.</p>
+    </div>
+
+    <div class="diff-list">
+        <div class="diff-item">
+            <span>01</span>
+            <h3>Organização</h3>
+            <p>Rotinas contábeis estruturadas e acompanhamento das obrigações.</p>
+        </div>
+        <div class="diff-item">
+            <span>02</span>
+            <h3>Segurança</h3>
+            <p>Atenção às responsabilidades fiscais e trabalhistas.</p>
+        </div>
+        <div class="diff-item">
+            <span>03</span>
+            <h3>Proximidade</h3>
+            <p>Atendimento para entender as necessidades da sua empresa.</p>
+        </div>
+        <div class="diff-item">
+            <span>04</span>
+            <h3>Estratégia</h3>
+            <p>Informações para decisões mais conscientes.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section class="banner">
+<div class="reveal">
+    <div class="eyebrow">O PRÓXIMO PASSO É SEU</div>
+    <h2>Sua empresa tem potencial.<br><span>Vamos além dos números.</span></h2>
+    <p>Conte com a Orion Contabilidade para acompanhar sua jornada empresarial.</p>
+    <a href="https://wa.me/559131215558" target="_blank" class="btn">FALE COM A ORION ↗</a>
+</div>
+</section>
+
+<section class="contact" id="contato">
+<div class="container contact-grid reveal">
+    <div class="contact-copy">
+        <div class="eyebrow">ENTRE EM CONTATO</div>
+        <h2>Vamos construir uma gestão mais <span>forte?</span></h2>
+        <p>Estamos prontos para conhecer sua empresa e apresentar soluções contábeis para suas necessidades.</p>
+    </div>
+
+    <div class="contact-box">
+        <h3>FALE DIRETAMENTE COM A ORION</h3>
+        <div class="phone">
+            <span>Telefone / WhatsApp</span>
+            <a href="tel:+559131215558">(91) 3121-5558</a>
+        </div>
+        <a href="https://wa.me/559131215558" target="_blank" class="btn">
+            INICIAR CONVERSA NO WHATSAPP ↗
+        </a>
+    </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-content">
+    <div class="footer-brand">ORION<small>CONTABILIDADE</small></div>
+    <p>© 2026 ORION CONTABILIDADE<br>Todos os direitos reservados.</p>
+</div>
+</footer>
+
+<a href="https://wa.me/559131215558" target="_blank" class="whatsapp" aria-label="WhatsApp">
+<svg viewBox="0 0 32 32">
+<path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.3 12.3 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.2-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-2-1.1-1-1.8-2.2-2-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.2 0-.5 0-.7l-1.2-2.8c-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.5 1.5 3.8c.2.3 2.6 4 6.2 5.5.9.4 1.6.7 2.1.8.9.3 1.7.3 2.3.2.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.4-.2-.8-.4z"/>
+</svg>
+</a>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
